@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Age Calculator - Calculate your exact age in years, months, days with additional features like next birthday countdown">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="theme-toggle" aria-label="Toggle dark/light mode">
+        <button id="theme-toggle-btn" aria-label="Switch to dark mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <main class="container" role="main">
+        <div class="calculator-card">
+            <header class="card-header">
+                <img 
+                    src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" 
+                    alt="Age Calculator Icon" 
+                    class="header-icon"
+                    loading="lazy"
+                >
+                <h1>Age Calculator</h1>
+                <p class="subtitle">Discover your exact age</p>
+            </header>
+
+            <form id="age-form" class="age-form" novalidate>
+                <div class="input-group">
+                    <label for="dob-input">Date of Birth</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input 
+                            type="date" 
+                            id="dob-input" 
+                            name="dob" 
+                            required
+                            aria-describedby="dob-error"
+                            aria-label="Enter your date of birth"
+                        >
+                    </div>
+                    <span id="dob-error" class="error-message" role="alert" aria-live="polite"></span>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" id="calculate-btn" class="btn btn-primary" disabled>
+                        <i class="fas fa-calculator"></i>
+                        Calculate Age
+                    </button>
+                    <button type="button" id="reset-btn" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                </div>
+            </form>
+
+            <section id="result-section" class="result-section" aria-hidden="true">
+                <div class="result-content">
+                    <img 
+                        src="https://cdn-icons-png.flaticon.com/512/747/747310.png" 
+                        alt="Result Illustration" 
+                        class="result-illustration"
+                        loading="lazy"
+                    >
+                    <div class="result-box">
+                        <h2>Your Age</h2>
+                        <div class="age-display">
+                            <div class="age-item">
+                                <span class="age-number" id="years">--</span>
+                                <span class="age-label">Years</span>
+                            </div>
+                            <div class="age-item">
+                                <span class="age-number" id="months">--</span>
+                                <span class="age-label">Months</span>
+                            </div>
+                            <div class="age-item">
+                                <span class="age-number" id="days">--</span>
+                                <span class="age-label">Days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="extra-info">
+                    <div class="info-card">
+                        <i class="fas fa-birthday-cake"></i>
+                        <div class="info-content">
+                            <span class="info-label">Day of Birth</span>
+                            <span class="info-value" id="day-of-birth">--</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="info-content">
+                            <span class="info-label">Total Days Lived</span>
+                            <span class="info-value" id="total-days">--</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-party-horn"></i>
+                        <div class="info-content">
+                            <span class="info-label">Next Birthday</span>
+                            <span class="info-value" id="next-birthday">--</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <div class="info-content">
+                            <span class="info-label">Countdown</span>
+                            <span class="info-value" id="birthday-countdown">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Made with <i class="fas fa-heart"></i> for portfolio showcase</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
